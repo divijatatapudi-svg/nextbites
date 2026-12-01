@@ -1,26 +1,117 @@
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
   font-family: Arial, Helvetica, sans-serif;
+  background: #fffaf2;
+  color: #292524;
+}
+
+/* Navigation bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: white;
+  border-bottom: 1px solid #eee;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ea580c;
+  text-decoration: none;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: #292524;
+}
+
+/* Homepage */
+main {
+  width: 84%;
+  max-width: 1200px;
+  margin: 50px auto;
+}
+
+main h1 {
+  font-size: 42px;
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+/* Recipe grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+/* Recipe cards */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-art {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffedd5;
+  border-radius: 12px;
+  font-size: 65px;
+}
+
+.card h3 {
+  font-size: 21px;
+  margin: 18px 0 12px;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #78716c;
+  font-size: 13px;
+}
+
+.card-meta span {
+  background: #f5f5f4;
+  padding: 6px 9px;
+  border-radius: 8px;
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 16px 5%;
+  }
+
+  main {
+    width: 90%;
+    margin: 35px auto;
+  }
+
+  main h1 {
+    font-size: 30px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
