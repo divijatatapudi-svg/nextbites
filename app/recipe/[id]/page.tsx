@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getRecipe } from "../../data/recipes";
+import { getRecipe, recipes } from "../../data/recipes";
 
-export const instant = false;
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return recipes.map(({ id }) => ({ id }));
+}
 
 export default async function RecipePage({
   params,
