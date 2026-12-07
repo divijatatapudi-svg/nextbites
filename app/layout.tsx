@@ -14,8 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NextBites",
-  description: "Discover delicious recipes with NextBites.",
+  title: "NextBites | Discover Delicious Recipes",
+  description:
+    "Explore delicious recipes, search by cuisine, and discover step-by-step cooking inspiration with NextBites.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
